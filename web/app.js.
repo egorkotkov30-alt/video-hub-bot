@@ -1,0 +1,56 @@
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+const pages = document.querySelectorAll(".page");
+const navItems = document.querySelectorAll(".nav-item");
+
+function openPage(name) {
+  pages.forEach(page => {
+    page.classList.toggle("active", page.id === name);
+  });
+
+  navItems.forEach(item => {
+    item.classList.toggle("active", item.dataset.page === name);
+  });
+
+  tg?.HapticFeedback?.selectionChanged();
+}
+
+navItems.forEach(item => {
+  item.addEventListener("click", () => {
+    openPage(item.dataset.page);
+  });
+});
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.trim().toLowerCase();
+
+  document.querySelectorAll(".video-card").forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.display = text.includes(query) ? "" : "none";
+  });
+});
+
+const user = tg?.initDataUnsafe?.user;
+
+if (user) {
+  document.getElementById("userName").textContent =
+    user.first_name || "Пользователь Video Hub";
+}
+
+// Пока серверный каталог не подключён.
+// Позже заменим этот блок загрузкой данных из базы бота.
+document.getElementById("categories").innerHTML =
+  '<span class="muted">Категории появятся после подключения базы</span>';
+
+document.getElementById("videos").innerHTML =
+  '<p class="empty">🎬 Видео пока нет. Добавь первое видео через бота.</p>';
+
+document.getElementById("favoritesList").innerHTML =
+  '<p class="empty">⭐ Здесь будут твои избранные видео</p>';
+
+document.getElementById("historyList").innerHTML =
+  '<p class="empty">◷ Здесь будет история просмотров</p>';
