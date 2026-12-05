@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10101a">
+  <title>Video Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <div class="brand">VIDEO <span>HUB</span></div>
+      <p class="subtitle">Твоя видеотека</p>
+    </div>
+    <div class="avatar">VH</div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="welcome">
+        <p class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</p>
+        <h1>Смотри<br>что нравится</h1>
+        <p class="muted">Все любимые видео — в одном месте.</p>
+      </div>
+
+      <label class="search">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Найти видео...">
+      </label>
+
+      <div class="section-heading">
+        <h2>Категории</h2>
+      </div>
+      <div id="categories" class="categories">
+        <span class="muted">Загружаем категории...</span>
+      </div>
+
+      <div class="section-heading">
+        <h2 id="videoHeading">Все видео</h2>
+      </div>
+      <div id="videos" class="video-grid">
+        <p class="empty">Загружаем видео...</p>
+      </div>
+    </section>
+
+    <section id="favorites" class="page">
+      <h1>Избранное</h1>
+      <div id="favoritesList" class="video-grid">
+        <p class="empty">Пока здесь пусто</p>
+      </div>
+    </section>
+
+    <section id="history" class="page">
+      <h1>История</h1>
+      <div id="historyList" class="video-grid">
+        <p class="empty">История пока пуста</p>
+      </div>
+    </section>
+
+    <section id="profile" class="page">
+      <h1>Профиль</h1>
+      <div class="profile-card">
+        <div class="avatar big">VH</div>
+        <h2 id="userName">Пользователь Video Hub</h2>
+        <p class="muted">Добро пожаловать!</p>
+      </div>
+      <p class="muted note">Управление видео и категориями будет доступно администраторам.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="home"><span>⌂</span>Главная</button>
+    <button class="nav-item" data-page="favorites"><span>☆</span>Избранное</button>
+    <button class="nav-item" data-page="history"><span>◷</span>История</button>
+    <button class="nav-item" data-page="profile"><span>◎</span>Профиль</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
